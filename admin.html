@@ -91,7 +91,7 @@
         .btn-edit-item { background: transparent; border: none; cursor: pointer; padding: 0; transition: transform 0.1s; display: inline-flex; align-items: center; justify-content: center; }
         .btn-edit-item:hover { transform: scale(1.2); }
 
-        #order-modal, #image-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 3000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        #order-modal, #image-modal, #totals-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 3000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
         
         .order-content { background: #1e293b; width: 100%; max-width: 800px; max-height: 85vh; border-radius: 16px; padding: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); border: 1px solid #334155; text-align: left; display: flex; flex-direction: column; position: relative; box-sizing: border-box; }
         #order-list-container { overflow-y: auto; flex: 1; padding-right: 5px; }
@@ -131,6 +131,75 @@
         @keyframes backupGlow { 0%, 100% { box-shadow: 0 0 4px rgba(239,68,68,0.5); } 50% { box-shadow: 0 0 18px 4px rgba(239,68,68,0.95); } }
         #backup-banner.info { color: #fcd34d; border-color: #f59e0b; background: rgba(245,158,11,0.12); animation: backupGlowAmber 1.4s ease-in-out infinite; }
         @keyframes backupGlowAmber { 0%, 100% { box-shadow: 0 0 4px rgba(245,158,11,0.5); } 50% { box-shadow: 0 0 18px 4px rgba(245,158,11,0.9); } }
+        #totals-modal .order-content { max-width: 940px; display: flex; flex-direction: column; padding: 22px 24px; overflow: hidden; }
+        .tot-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+        .tot-head h2 { margin: 0; color: white; font-size: 20px; }
+        #totals-modal .btn-close-modal { position: static; padding: 5px 12px; font-size: 13px; }
+        .tot-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+        .tot-toolbar select, .tot-toolbar input, .tot-adv select, .tot-actions select { background: #0f172a; color: white; border: 1px solid #334155; border-radius: 8px; padding: 9px 10px; font-size: 14px; font-family: 'Inter', sans-serif; min-width: 0; }
+        .tot-toolbar input[type=text] { flex: 1; min-width: 150px; }
+        .tot-custom { display: none; align-items: center; gap: 6px; color: #94a3b8; font-size: 13px; }
+        .tot-btn { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; }
+        .tot-btn:hover { border-color: #38bdf8; }
+        .tot-btn.on { border-color: #38bdf8; color: #38bdf8; }
+        .tot-btn b { background: #38bdf8; color: #0f172a; border-radius: 10px; padding: 0 7px; margin-left: 4px; font-size: 12px; }
+        .tot-adv { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #162032; border: 1px solid #2b3a52; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .tot-adv label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; text-align: left; }
+        .tot-adv select { width: 100%; text-transform: none; font-weight: 500; }
+        .tot-link { background: transparent; border: none; color: #38bdf8; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif; padding: 0; grid-column: 1 / -1; text-align: left; }
+        .tot-summary { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; padding: 10px 2px; border-top: 1px solid #263449; font-size: 13px; color: #94a3b8; }
+        .tot-summary b { color: #10b981; font-size: 18px; margin-right: 4px; }
+        .tot-summary .per { color: #38bdf8; font-weight: 700; margin-left: auto; }
+        .tot-fl-btn { background: transparent; border: none; color: #38bdf8; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif; padding: 0; }
+        .tot-fl { display: none; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 10px; font-size: 12.5px; color: #94a3b8; line-height: 1.45; text-align: left; }
+        .tot-fl > div { border-left: 3px solid #38bdf8; padding-left: 10px; }
+        .tot-fl b { color: #e2e8f0; }
+        .tot-fl em { font-style: normal; color: #10b981; font-weight: 700; }
+        .tot-bar-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #263449; }
+        .tot-tabs { display: inline-flex; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 3px; }
+        .tot-tabs button { background: transparent; border: none; color: #94a3b8; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; }
+        .tot-tabs button.active { background: #38bdf8; color: #0f172a; }
+        .tot-actions { display: flex; gap: 8px; align-items: center; }
+        .tot-actions select { padding: 8px 10px; font-size: 13px; }
+        .tot-actions .csv { background: #10b981; border: none; color: white; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; }
+        #totals-container { overflow-y: auto; flex: 1; min-height: 0; }
+        .tot-row { padding: 10px 6px; border-bottom: 1px solid #263449; cursor: pointer; border-radius: 8px; }
+        .tot-row:hover { background: rgba(56,189,248,0.05); }
+        .tot-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .tot-name { color: #e2e8f0; font-weight: 600; font-size: 14px; word-break: break-word; }
+        .tot-name i { font-style: normal; color: #64748b; margin-right: 4px; font-size: 11px; }
+        .tot-qty { color: #10b981; font-weight: 800; font-size: 15px; white-space: nowrap; }
+        .tot-bar { height: 4px; background: #0f172a; border-radius: 4px; margin: 6px 0 4px 0; overflow: hidden; }
+        .tot-bar i { display: block; height: 100%; background: linear-gradient(90deg, #0ea5e9, #10b981); border-radius: 4px; }
+        .tot-meta { font-size: 12px; color: #94a3b8; }
+        .tot-detail { margin: 8px 0 4px 0; background: #0f172a; border-radius: 10px; padding: 2px 12px; cursor: default; }
+        .tot-detail-row { display: grid; grid-template-columns: 1fr 100px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid #1e293b; font-size: 13px; color: #cbd5e1; align-items: center; }
+        .tot-detail-row:last-child { border-bottom: none; }
+        .tot-detail-row b { color: #10b981; white-space: nowrap; text-align: center; }
+        .tot-detail-row > span:last-child { text-align: right; }
+        .tot-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; background: #1e3a5f; color: #7dd3fc; margin-left: 6px; }
+        .tot-badge.admin { background: #3b2a0a; color: #fbbf24; }
+        .tot-log-row { display: grid; grid-template-columns: 150px 1fr auto 170px; gap: 12px; padding: 9px 6px; border-bottom: 1px solid #263449; font-size: 13px; color: #cbd5e1; align-items: center; }
+        .tot-log-row.head { color: #38bdf8; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; position: sticky; top: 0; background: #1e293b; z-index: 1; }
+        .tot-log-row b { color: #10b981; white-space: nowrap; }
+        @media (max-width: 760px) {
+            .tot-adv { grid-template-columns: 1fr; }
+            .tot-fl { grid-template-columns: 1fr; }
+            .tot-log-row { grid-template-columns: 1fr auto; }
+            .tot-log-row.head { display: none; }
+            .tot-log-row > :nth-child(1) { color: #94a3b8; font-size: 12px; grid-column: 1 / -1; }
+            .tot-log-row > :nth-child(4) { grid-column: 1 / -1; color: #94a3b8; font-size: 12px; }
+            .tot-summary .per { margin-left: 0; width: 100%; }
+        }
+        @media (max-width: 600px) {
+            #totals-modal .order-content { padding: 14px; overflow-y: auto; display: block; }
+            #totals-container { overflow: visible; }
+            .tot-toolbar > * { flex: 1 1 100%; }
+            .tot-toolbar .tot-btn { flex: 1 1 auto; }
+            .tot-tabs { display: flex; width: 100%; } .tot-tabs button { flex: 1; }
+            .tot-actions { width: 100%; } .tot-actions select { flex: 1; } .tot-actions .csv { flex: 1; }
+            .tot-detail-row { grid-template-columns: 1fr auto; } .tot-detail-row > span:last-child { grid-column: 1 / -1; text-align: left; color: #94a3b8; }
+        }
         .search-row { display: flex; gap: 10px; align-items: stretch; }
         .search-row .admin-search-input { flex: 1; min-width: 0; width: auto; }
         .scan-btn { background: #1e293b; border: 2px solid #334155; border-radius: 12px; font-size: 24px; padding: 0 18px; cursor: pointer; color: white; }
@@ -195,6 +264,7 @@
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button id="low-stock-btn" style="background:#ef4444; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:bold; font-size: 15px;">⚠️ Είδη σε Έλλειψη</button>
                 <button id="order-list-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:bold; font-size: 15px;">🛒 Λίστα Παραγγελιών</button>
+                <button id="totals-btn" style="background:#38bdf8; color:#0f172a; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:bold; font-size: 15px;">📊 Αναφορά Παραλαβών</button>
                 <button id="toggle-add-panel-btn" style="background:#10b981; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:bold; font-size: 15px;">➕ Προσθήκη Νέου Προϊόντος</button>
             </div>
             <h1 id="dashboard-title" style="cursor: pointer;" title="Επιστροφή στην αρχική κατάσταση">Πίνακας Ελέγχου</h1>
@@ -347,6 +417,38 @@
     </div>
 
     <!-- ΑΝΑΝΕΩΜΕΝΟ MODAL ΠΑΡΑΓΓΕΛΙΩΝ -->
+    <div id="totals-modal">
+        <div class="order-content">
+            <div class="tot-head">
+                <h2>📊 Αναφορά Παραλαβών</h2>
+                <button id="close-totals-btn" class="btn-close-modal">✕ Κλείσιμο</button>
+            </div>
+            <div class="tot-toolbar">
+                <select id="tot-period"></select>
+                <span class="tot-custom" id="tot-custom"><input type="date" id="tot-dfrom"> – <input type="date" id="tot-dto"></span>
+                <input type="text" id="tot-search" placeholder="🔍 Αναζήτηση προϊόντος...">
+                <button class="tot-btn" id="tot-adv-btn">⚙️ Φίλτρα</button>
+            </div>
+            <div class="tot-adv" id="tot-adv">
+                <label>Κατηγορία<select id="tot-cat"></select></label>
+                <label>Παραλήπτης<select id="tot-by"></select></label>
+                <label>Πηγή<select id="tot-src"><option value="">Όλες</option><option value="tablet">Tablet (εργαζόμενος)</option><option value="admin">Admin</option></select></label>
+                <button class="tot-link" id="tot-reset">✕ Καθαρισμός όλων των φίλτρων</button>
+            </div>
+            <div class="tot-summary" id="tot-stats"></div>
+            <div class="tot-fl" id="tot-fl"></div>
+            <div class="tot-bar-top">
+                <div class="tot-tabs" id="tot-tabs"><button class="active" data-v="prod">📦 Ανά προϊόν</button><button data-v="log">🧾 Αναλυτικά</button></div>
+                <div class="tot-actions">
+                    <select id="tot-sort"></select>
+                    <button class="tot-btn" id="tot-dir" title="Αλλαγή σειράς">↓ Φθίνουσα</button>
+                    <button class="csv" id="totals-csv-btn">⬇️ Excel</button>
+                </div>
+            </div>
+            <div id="totals-container"></div>
+        </div>
+    </div>
+
     <div id="order-modal">
         <div class="order-content">
             <button id="close-order-btn" class="btn-close-modal">✕ Κλείσιμο</button>
@@ -747,6 +849,186 @@
                 }
             }
         }
+
+        // ===== ΑΝΑΦΟΡΑ ΠΑΡΑΛΑΒΩΝ =====
+        let totAll = []; let totRows = []; let totLog = []; let totLabel = 'Από την αρχή'; let totView = 'prod'; let totDir = 'desc'; let totFlOpen = false; const totOpen = new Set();
+        const el = (id) => document.getElementById(id);
+        const totMonthKey = (ts) => { const d = new Date(ts); return d.getFullYear() * 12 + d.getMonth(); };
+        const totMonthLabel = (k) => { const d = new Date(Math.floor(k / 12), k % 12, 1); const t = d.toLocaleDateString('el-GR', { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+        const totFmt = (t) => t ? new Date(t).toLocaleDateString('el-GR') : '—';
+        const totFmtDT = (r) => r.ts ? new Date(r.ts).toLocaleString('el-GR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : (r.tsText || '—');
+        const totNorm = (v) => String(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+        const totDay = (str, end) => { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d).getTime() + (end ? 86400000 - 1 : 0); };
+        const monthStart = (k) => new Date(Math.floor(k / 12), k % 12, 1).getTime();
+        const monthEnd = (k) => new Date(Math.floor(k / 12), k % 12 + 1, 1).getTime() - 1;
+
+        const TOT_SORTS = {
+            prod: [['total', 'Ποσότητα'], ['count', 'Αριθμός παραλαβών'], ['name', 'Όνομα'], ['first', 'Πρώτη παραλαβή'], ['last', 'Τελευταία παραλαβή']],
+            log: [['date', 'Ημερομηνία'], ['qty', 'Ποσότητα'], ['name', 'Όνομα']]
+        };
+        function totSetDir(d) { totDir = d; el('tot-dir').textContent = d === 'desc' ? '↓ Φθίνουσα' : '↑ Αύξουσα'; }
+        function totSetSortOptions() {
+            el('tot-sort').innerHTML = TOT_SORTS[totView].map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
+            totSetDir('desc');
+        }
+        function totCmp(key, a, b) {
+            const m = totDir === 'desc' ? -1 : 1;
+            if (key === 'name') return m * a.name.localeCompare(b.name, 'el');
+            if (key === 'first' || key === 'last' || key === 'date') {
+                const f = key === 'first' ? 'first' : (key === 'last' ? 'last' : 'ts');
+                if (!a[f] && !b[f]) return 0; if (!a[f]) return 1; if (!b[f]) return -1; // χωρίς ημερομηνία πάντα τελευταία
+                return m * (a[f] - b[f]);
+            }
+            return m * (a[key] - b[key]);
+        }
+
+        function totFillSelects() {
+            const nowKey = totMonthKey(Date.now());
+            const dated = totAll.filter(r => r.ts);
+            const firstKey = dated.length ? Math.min(...dated.map(r => totMonthKey(r.ts))) : nowKey;
+            let months = '';
+            for (let k = nowKey; k >= firstKey; k--) months += `<option value="m:${k}">${totMonthLabel(k)}</option>`;
+            el('tot-period').innerHTML = `<option value="all">Από την αρχή</option><option value="this">Αυτός ο μήνας</option><option value="last">Προηγούμενος μήνας</option><option value="3m">Τελευταίοι 3 μήνες</option><option value="year">Φέτος</option><optgroup label="Συγκεκριμένος μήνας">${months}</optgroup><option value="custom">Προσαρμοσμένο εύρος…</option>`;
+            const cats = Array.from(new Set(totAll.map(r => r.cat))).sort((a, b) => a.localeCompare(b, 'el'));
+            el('tot-cat').innerHTML = '<option value="">Όλες</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+            const bys = Array.from(new Set(totAll.map(r => r.by))).sort((a, b) => a.localeCompare(b, 'el'));
+            el('tot-by').innerHTML = '<option value="">Όλοι</option>' + bys.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        }
+
+        function totRange() {
+            const v = el('tot-period').value; const nowKey = totMonthKey(Date.now()); const y = new Date().getFullYear();
+            if (v === 'all') return { on: false, label: 'Από την αρχή' };
+            if (v === 'this') return { on: true, from: monthStart(nowKey), to: monthEnd(nowKey), label: totMonthLabel(nowKey) };
+            if (v === 'last') return { on: true, from: monthStart(nowKey - 1), to: monthEnd(nowKey - 1), label: totMonthLabel(nowKey - 1) };
+            if (v === '3m') return { on: true, from: monthStart(nowKey - 2), to: Infinity, label: 'Τελευταίοι 3 μήνες' };
+            if (v === 'year') return { on: true, from: monthStart(y * 12), to: Infinity, label: `Φέτος (${y})` };
+            if (v.startsWith('m:')) { const k = Number(v.slice(2)); return { on: true, from: monthStart(k), to: monthEnd(k), label: totMonthLabel(k) }; }
+            const df = el('tot-dfrom').value, dt = el('tot-dto').value;
+            if (!df && !dt) return { on: false, label: 'Από την αρχή' };
+            let f = df ? totDay(df, false) : -Infinity, t = dt ? totDay(dt, true) : Infinity;
+            if (f > t) { const x = f; f = t; t = x; }
+            return { on: true, from: f, to: t, label: `${df ? totFmt(f) : 'Αρχή'} – ${dt ? totFmt(t) : 'Σήμερα'}` };
+        }
+
+        function renderTotals() {
+            el('tot-custom').style.display = el('tot-period').value === 'custom' ? 'inline-flex' : 'none';
+            const rg = totRange(); totLabel = rg.label;
+            const cat = el('tot-cat').value, by = el('tot-by').value, src = el('tot-src').value;
+            const term = totNorm(el('tot-search').value.trim());
+            const sortBy = el('tot-sort').value;
+            const advCount = [cat, by, src].filter(Boolean).length;
+            el('tot-adv-btn').innerHTML = '⚙️ Φίλτρα' + (advCount ? ` <b>${advCount}</b>` : '');
+            el('tot-adv-btn').classList.toggle('on', advCount > 0);
+
+            let undated = 0;
+            const filtered = totAll.filter(r => {
+                if (rg.on) { if (!r.ts) { undated++; return false; } if (r.ts < rg.from || r.ts > rg.to) return false; }
+                if (cat && r.cat !== cat) return false;
+                if (by && r.by !== by) return false;
+                if (src && r.src !== src) return false;
+                if (term && !totNorm(r.name).includes(term)) return false;
+                return true;
+            });
+            const agg = {};
+            filtered.forEach(r => {
+                if (!agg[r.key]) agg[r.key] = { name: r.name, cat: r.cat, unit: r.unit, total: 0, count: 0, first: 0, last: 0, list: [] };
+                const a = agg[r.key];
+                a.total += r.qty; a.count++; a.unit = r.unit || a.unit; a.list.push(r);
+                a.last = Math.max(a.last, r.ts);
+                if (r.ts && (!a.first || r.ts < a.first)) a.first = r.ts;
+            });
+            totRows = Object.values(agg);
+            totRows.forEach(a => a.list.sort((x, y) => y.ts - x.ts));
+            totRows.sort((a, b) => totCmp(sortBy, a, b));
+            totLog = filtered.slice().sort((a, b) => totCmp(sortBy, a, b));
+
+            const receivers = new Set(filtered.map(r => r.by)).size;
+            el('tot-stats').innerHTML = `<span><b>${filtered.length}</b>παραλαβές</span><span><b>${totRows.length}</b>προϊόντα</span><span><b>${receivers}</b>παραλήπτες</span><button class="tot-fl-btn" id="tot-fl-btn">${totFlOpen ? '▾' : '▸'} Πρώτη / τελευταία παραλαβή</button><span class="per">📅 ${esc(totLabel)}</span>`;
+
+            const datedAll = filtered.filter(r => r.ts);
+            if (datedAll.length) {
+                const firstR = datedAll.reduce((m, r) => r.ts < m.ts ? r : m), lastR = datedAll.reduce((m, r) => r.ts > m.ts ? r : m);
+                const desc = (r) => `${esc(totFmtDT(r))} · <em>+${r.qty} ${esc(r.unit)}</em><br>${esc(r.name)} · ${esc(r.by)}`;
+                el('tot-fl').innerHTML = `<div><b>🥇 Πρώτη παραλαβή</b><br>${desc(firstR)}</div><div><b>🕐 Τελευταία παραλαβή</b><br>${desc(lastR)}</div>`;
+            } else { el('tot-fl').innerHTML = ''; el('tot-fl-btn').style.display = 'none'; }
+            el('tot-fl').style.display = (totFlOpen && datedAll.length) ? 'grid' : 'none';
+
+            const container = el('totals-container');
+            if (!filtered.length) { container.innerHTML = '<div style="color:#94a3b8; text-align:center; padding: 25px 0;">Δεν βρέθηκαν παραλαβές με αυτά τα φίλτρα.</div>'; return; }
+            const note = undated ? `<div class="tot-meta" style="padding-top:12px;">ℹ️ ${undated} παλιές καταγραφές χωρίς ημερομηνία δεν συμπεριλήφθηκαν (εμφανίζονται στο «Από την αρχή»).</div>` : '';
+            const badge = (r) => `<span class="tot-badge ${r.src === 'admin' ? 'admin' : ''}">${r.src === 'tablet' ? 'Tablet' : 'Admin'}</span>`;
+
+            if (totView === 'prod') {
+                const max = Math.max(...totRows.map(r => r.total));
+                container.innerHTML = totRows.map((r, i) => `
+                    <div class="tot-row" data-i="${i}">
+                        <div class="tot-top"><span class="tot-name"><i>${totOpen.has(r.name) ? '▼' : '▶'}</i>${esc(r.name)}</span><span class="tot-qty">${r.total} ${esc(r.unit)}</span></div>
+                        <div class="tot-bar"><i style="width:${Math.max(3, Math.round(r.total / max * 100))}%"></i></div>
+                        <div class="tot-meta">${r.count} ${r.count === 1 ? 'παραλαβή' : 'παραλαβές'} · πρώτη: ${totFmt(r.first)} · τελευταία: ${totFmt(r.last)}</div>
+                        ${totOpen.has(r.name) ? `<div class="tot-detail">${r.list.map(x => `<div class="tot-detail-row"><span>${x.ts && x.ts === r.first ? '🥇 ' : ''}${esc(totFmtDT(x))}</span><b>+${x.qty} ${esc(x.unit)}</b><span>${esc(x.by)}${badge(x)}</span></div>`).join('')}</div>` : ''}
+                    </div>`).join('') + note;
+            } else {
+                const LIMIT = 300;
+                container.innerHTML = '<div class="tot-log-row head"><span>Ημερομηνία</span><span>Προϊόν</span><span>Ποσότητα</span><span>Παραλήπτης</span></div>' +
+                    totLog.slice(0, LIMIT).map(r => `<div class="tot-log-row"><span>${esc(totFmtDT(r))}</span><span>${esc(r.name)}</span><b>+${r.qty} ${esc(r.unit)}</b><span>${esc(r.by)}${badge(r)}</span></div>`).join('') +
+                    (totLog.length > LIMIT ? `<div class="tot-meta" style="padding-top:12px;">Εμφανίζονται οι ${LIMIT} πιο πρόσφατες από ${totLog.length}. Το Excel περιέχει όλες.</div>` : '') + note;
+            }
+        }
+
+        el('totals-btn').addEventListener('click', async () => {
+            el('totals-modal').style.display = 'flex';
+            const container = el('totals-container');
+            container.innerHTML = '<div style="color:#94a3b8; text-align:center; padding: 25px 0;">Φόρτωση...</div>';
+            try {
+                const snap = await getDocs(collection(db, "receipts"));
+                totAll = [];
+                snap.forEach(d => {
+                    const r = d.data(); const qty = Number(r.quantity) || 0; if (!qty) return;
+                    const name = r.item || '(άγνωστο)';
+                    totAll.push({ key: r.itemId || name, name, cat: name.includes(':') ? name.split(':')[0].trim() : 'Άλλο', unit: r.unit || '', qty, ts: r.createdAt || 0, tsText: r.timestamp || '', by: r.receivedBy || 'Admin', src: r.source === 'tablet' ? 'tablet' : 'admin' });
+                });
+                el('tot-search').value = ''; el('tot-dfrom').value = ''; el('tot-dto').value = '';
+                el('tot-adv').style.display = 'none'; totFlOpen = false;
+                totFillSelects(); totSetSortOptions(); renderTotals();
+            } catch (e) { container.innerHTML = '<div style="color:#fca5a5; text-align:center; padding: 25px 0;">⚠️ Δεν ήταν δυνατή η φόρτωση. Ελέγξτε τη σύνδεση.</div>'; }
+        });
+        ['tot-period', 'tot-cat', 'tot-by', 'tot-src', 'tot-dfrom', 'tot-dto'].forEach(id => el(id).addEventListener('change', renderTotals));
+        el('tot-search').addEventListener('input', renderTotals);
+        el('tot-stats').addEventListener('click', (e) => { if (e.target.id === 'tot-fl-btn') { totFlOpen = !totFlOpen; renderTotals(); } });
+        el('tot-adv-btn').addEventListener('click', () => { const a = el('tot-adv'); a.style.display = a.style.display === 'grid' ? 'none' : 'grid'; });
+        el('tot-sort').addEventListener('change', () => { const k = el('tot-sort').value; totSetDir((k === 'name' || k === 'first') ? 'asc' : 'desc'); renderTotals(); });
+        el('tot-dir').addEventListener('click', () => { totSetDir(totDir === 'desc' ? 'asc' : 'desc'); renderTotals(); });
+        el('tot-reset').addEventListener('click', () => {
+            el('tot-search').value = ''; el('tot-cat').value = ''; el('tot-by').value = ''; el('tot-src').value = '';
+            el('tot-period').value = 'all'; el('tot-dfrom').value = ''; el('tot-dto').value = ''; renderTotals();
+        });
+        el('tot-tabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+            totView = b.dataset.v; el('tot-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); totSetSortOptions(); renderTotals();
+        }));
+        el('totals-container').addEventListener('click', (e) => {
+            const row = e.target.closest('.tot-row'); if (!row || e.target.closest('.tot-detail')) return;
+            const r = totRows[Number(row.dataset.i)]; if (!r) return;
+            if (totOpen.has(r.name)) totOpen.delete(r.name); else totOpen.add(r.name);
+            const st = el('totals-container').scrollTop; renderTotals(); el('totals-container').scrollTop = st;
+        });
+        el('totals-csv-btn').addEventListener('click', () => {
+            if (!totLog.length) return;
+            const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+            let csv = `﻿Περίοδος:,${q(totLabel)}\n`;
+            if (totView === 'prod') {
+                csv += 'Προϊόν,Κατηγορία,Σύνολο,Μονάδα,Αριθμός Παραλαβών,Πρώτη Παραλαβή,Τελευταία Παραλαβή\n';
+                totRows.forEach(r => { csv += `${q(r.name)},${q(r.cat)},${r.total},${q(r.unit)},${r.count},${q(r.first ? totFmt(r.first) : '')},${q(r.last ? totFmt(r.last) : '')}\n`; });
+            } else {
+                csv += 'Ημερομηνία,Προϊόν,Κατηγορία,Ποσότητα,Μονάδα,Παραλήπτης,Πηγή\n';
+                totLog.forEach(r => { csv += `${q(totFmtDT(r))},${q(r.name)},${q(r.cat)},${r.qty},${q(r.unit)},${q(r.by)},${q(r.src === 'tablet' ? 'Tablet' : 'Admin')}\n`; });
+            }
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `${totView === 'prod' ? 'synola' : 'analytika'}-paralavon-${localDay()}.csv`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        });
+        el('close-totals-btn').addEventListener('click', () => { el('totals-modal').style.display = 'none'; });
 
         document.getElementById('order-list-btn').addEventListener('click', () => {
             const container = document.getElementById('order-list-container');
