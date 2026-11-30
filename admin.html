@@ -965,12 +965,12 @@
                         <div class="tot-top"><span class="tot-name"><i>${totOpen.has(r.name) ? '▼' : '▶'}</i>${esc(r.name)}</span><span class="tot-qty">${r.total} ${esc(r.unit)}</span></div>
                         <div class="tot-bar"><i style="width:${Math.max(3, Math.round(r.total / max * 100))}%"></i></div>
                         <div class="tot-meta">${r.count} ${r.count === 1 ? 'παραλαβή' : 'παραλαβές'} · πρώτη: ${totFmt(r.first)} · τελευταία: ${totFmt(r.last)}</div>
-                        ${totOpen.has(r.name) ? `<div class="tot-detail">${r.list.map(x => `<div class="tot-detail-row"><span>${x.ts && x.ts === r.first ? '🥇 ' : ''}${esc(totFmtDT(x))}</span><b>+${x.qty} ${esc(x.unit)}</b><span>${esc(x.by)}${badge(x)}</span></div>`).join('')}</div>` : ''}
+                        ${totOpen.has(r.name) ? `<div class="tot-detail">${r.list.map(x => `<div class="tot-detail-row"><span>${x.ts && x.ts === r.first ? '🥇 ' : ''}${esc(totFmtDT(x))}</span><b>+${x.qty} ${esc(x.unit)}${x.boxes ? ` <small>(${x.boxes} κούτες)</small>` : ''}</b><span>${esc(x.by)}${badge(x)}</span></div>`).join('')}</div>` : ''}
                     </div>`).join('') + note;
             } else {
                 const LIMIT = 300;
                 container.innerHTML = '<div class="tot-log-row head"><span>Ημερομηνία</span><span>Προϊόν</span><span>Ποσότητα</span><span>Παραλήπτης</span></div>' +
-                    totLog.slice(0, LIMIT).map(r => `<div class="tot-log-row"><span>${esc(totFmtDT(r))}</span><span>${esc(r.name)}</span><b>+${r.qty} ${esc(r.unit)}</b><span>${esc(r.by)}${badge(r)}</span></div>`).join('') +
+                    totLog.slice(0, LIMIT).map(r => `<div class="tot-log-row"><span>${esc(totFmtDT(r))}</span><span>${esc(r.name)}</span><b>+${r.qty} ${esc(r.unit)}${r.boxes ? ` <small>(${r.boxes} κούτες)</small>` : ''}</b><span>${esc(r.by)}${badge(r)}</span></div>`).join('') +
                     (totLog.length > LIMIT ? `<div class="tot-meta" style="padding-top:12px;">Εμφανίζονται οι ${LIMIT} πιο πρόσφατες από ${totLog.length}. Το Excel περιέχει όλες.</div>` : '') + note;
             }
         }
@@ -985,7 +985,7 @@
                 snap.forEach(d => {
                     const r = d.data(); const qty = Number(r.quantity) || 0; if (!qty) return;
                     const name = r.item || '(άγνωστο)';
-                    totAll.push({ key: r.itemId || name, name, cat: name.includes(':') ? name.split(':')[0].trim() : 'Άλλο', unit: r.unit || '', qty, ts: r.createdAt || 0, tsText: r.timestamp || '', by: r.receivedBy || 'Admin', src: r.source === 'tablet' ? 'tablet' : 'admin' });
+                    totAll.push({ key: r.itemId || name, name, cat: name.includes(':') ? name.split(':')[0].trim() : 'Άλλο', unit: r.unit || '', qty, boxes: r.boxes || 0, ts: r.createdAt || 0, tsText: r.timestamp || '', by: r.receivedBy || 'Admin', src: r.source === 'tablet' ? 'tablet' : 'admin' });
                 });
                 el('tot-search').value = ''; el('tot-dfrom').value = ''; el('tot-dto').value = '';
                 el('tot-adv').style.display = 'none'; totFlOpen = false;
@@ -1579,7 +1579,7 @@
                     let receivedByHtml = r.receivedBy ? ` — παρέλαβε <span class="history-worker">${r.receivedBy}</span>` : '';
                     div.innerHTML = `
                         <div style="text-align: left; flex: 1; padding-right: 10px;">
-                            <div><span style="color:#10b981; font-weight:700;">+${r.quantity} ${r.unit || ''}</span> <span>στο <b>${r.item}</b></span>${receivedByHtml}</div>
+                            <div><span style="color:#10b981; font-weight:700;">+${r.quantity} ${r.unit || ''}${r.boxes ? ` (${r.boxes} κούτες)` : ''}</span> <span>στο <b>${r.item}</b></span>${receivedByHtml}</div>
                         </div>
                         <div style="display:flex; align-items:center; flex-shrink: 0;">
                             <span class="history-time">${r.timestamp}</span>

@@ -508,7 +508,7 @@
                 rSnap.forEach(d => {
                     const x = d.data();
                     if (x.source !== 'tablet' || !x.itemId) return;
-                    undoEntries.push({ coll: 'receipts', id: d.id, kind: 'receipt', worker: x.receivedBy || '', item: x.item || '', itemId: x.itemId, quantity: x.quantity || 0, qtyText: `+${x.quantity} ${x.unit || ''}`.trim(), destination: '', reason: '', timestamp: x.timestamp || '', createdAt: x.createdAt || 0 });
+                    undoEntries.push({ coll: 'receipts', id: d.id, kind: 'receipt', worker: x.receivedBy || '', item: x.item || '', itemId: x.itemId, quantity: x.quantity || 0, qtyText: `+${x.quantity} ${x.unit || ''}${x.boxes ? ` (${x.boxes} κούτες)` : ''}`.trim(), destination: '', reason: '', timestamp: x.timestamp || '', createdAt: x.createdAt || 0 });
                 });
                 undoEntries.sort((a, b) => b.createdAt - a.createdAt);
                 renderUndoList();
@@ -729,7 +729,10 @@
                                         <button class="take-btn add-btn" id="add-${item.id}">➕ Προσθήκη</button>
                                     </div>
                                     <div class="btn-row receive-actions">
-                                        <button class="take-btn rcv-btn" id="rcv-${item.id}">📥 Παραλαβή</button>
+                                        ${boxMult > 0
+                                            ? `<button class="take-btn rcv-btn" id="rcv-${item.id}">📥 Παραλαβή ${unit}</button>
+                                               <button class="take-btn rcv-btn" id="rcv-box-${item.id}" style="background-color: #3182ce;">📥 Παραλαβή Κούτα</button>`
+                                            : `<button class="take-btn rcv-btn" id="rcv-${item.id}">📥 Παραλαβή</button>`}
                                     </div>
                                 </div>
                                 <input type="text" id="reason-${item.id}" class="reason-input normal-actions" placeholder="Αιτιολογία (υποχρ. στην Προσθήκη)...">
@@ -827,9 +830,11 @@
                                     setTimeout(() => { resetTabletUI(); }, 2500);
                                 };
 
-                                const handleReceive = () => {
+                                const handleReceive = (isBox) => {
                                     const worker = resolveWorker(); if (!worker) return;
                                     let v = parseInt(inputField.value); if (isNaN(v) || v <= 0) v = 1;
+                                    const boxes = (isBox === true && boxMult > 0) ? v : 0;
+                                    if (boxes) v = boxes * boxMult; // μετατροπή κούτας σε τεμάχια
                                     inputField.blur();
                                     if(document.activeElement) document.activeElement.blur();
 
@@ -839,23 +844,25 @@
                                         item: `${item.subcategory}: ${item.name}`,
                                         quantity: v,
                                         unit: unit,
+                                        ...(boxes ? { boxes: boxes, boxMultiplier: boxMult } : {}),
                                         receivedBy: worker,
                                         source: 'tablet',
                                         timestamp: new Date().toLocaleString('el-GR'),
                                         createdAt: Date.now()
                                     }).catch(()=>{});
 
-                                    showToast(`📥 Παραλαβή: +${v} ${unit} — ${item.name}`);
+                                    showToast(boxes ? `📥 Παραλαβή: +${boxes} κούτες (${v} ${unit}) — ${item.name}` : `📥 Παραλαβή: +${v} ${unit} — ${item.name}`);
                                     inputField.value = '';
                                     if (document.body.classList.contains('receive-mode')) setReceiveMode(true);
                                 };
 
-                                const onEnter = () => { if (document.body.classList.contains('receive-mode')) handleReceive(); else handleTake(false); };
+                                const onEnter = () => { if (document.body.classList.contains('receive-mode')) handleReceive(false); else handleTake(false); };
 
                                 document.getElementById(`add-${item.id}`).addEventListener('click', handleAdd);
-                                document.getElementById(`rcv-${item.id}`).addEventListener('click', handleReceive);
+                                document.getElementById(`rcv-${item.id}`).addEventListener('click', () => handleReceive(false));
+                                if (boxMult > 0) document.getElementById(`rcv-box-${item.id}`).addEventListener('click', () => handleReceive(true));
                                 if (isOutOfStock) {
-                                    inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (document.body.classList.contains('receive-mode')) handleReceive(); } });
+                                    inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (document.body.classList.contains('receive-mode')) handleReceive(false); } });
                                 }
 
                                 if (!isOutOfStock) {
